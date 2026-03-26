@@ -1,0 +1,43 @@
+Retrieval-Augmented Generation (RAG) Explained
+
+What Is RAG?
+Retrieval-Augmented Generation (RAG) is an AI architecture that improves language model responses by first retrieving relevant information from an external knowledge base before generating an answer. It combines the strengths of two approaches: information retrieval (finding relevant documents) and text generation (crafting coherent answers).
+
+The Problem RAG Solves
+Large Language Models (LLMs) like GPT-4 or Claude are trained on data up to a certain cutoff date and cannot access private or updated information. Without RAG, LLMs may:
+- Hallucinate (generate plausible but incorrect facts)
+- Give outdated answers
+- Have no access to private company documents
+
+RAG solves these by grounding the model's response in real, retrieved documents.
+
+How RAG Works — Step by Step
+1. Document Ingestion: Your documents (PDFs, text files, web pages) are split into chunks.
+2. Embedding: Each chunk is converted to a vector using an embedding model (e.g., all-MiniLM-L6-v2).
+3. Vector Storage: Vectors and their corresponding text are stored in a vector database (like Endee).
+4. Query Processing: When a user asks a question, the question is embedded using the same model.
+5. Retrieval: The vector database finds the top-K most semantically similar chunks.
+6. Augmentation: Retrieved chunks are added to the LLM prompt as context.
+7. Generation: The LLM reads the context and generates an accurate, grounded response.
+
+Benefits of RAG
+- Factually accurate: Answers are based on real documents
+- Up-to-date: Works with the latest data you provide
+- Private data friendly: No need to retrain the model
+- Explainable: You can show users which documents the answer came from
+- Cost-effective: Cheaper than fine-tuning
+
+RAG vs Fine-tuning
+Fine-tuning updates a model's weights to learn new knowledge permanently, which is expensive and time-consuming. RAG dynamically retrieves knowledge at inference time, making it flexible and easy to update — just add new documents to the vector database.
+
+Key Components in a RAG System
+- Embedding Model: Converts text to vectors (e.g., sentence-transformers)
+- Vector Database: Stores and retrieves vectors efficiently (e.g., Endee)
+- LLM: Generates the final answer (e.g., Claude, GPT-4)
+- Chunking Strategy: How documents are split affects retrieval quality
+
+Best Practices
+- Use overlapping chunks (e.g., 400 chars with 80 char overlap) to preserve context
+- Retrieve 3-7 chunks per query for a good balance of context vs noise
+- Use the same embedding model for ingestion and querying
+- Store metadata (source filename, page number) with each vector for citation

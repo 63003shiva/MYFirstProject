@@ -1,0 +1,68 @@
+Endee Vector Database — Deep Dive
+
+About Endee
+Endee (stylized as nD) is a high-performance, open-source vector database built for speed and efficiency. It is designed to handle up to 1 billion vectors on a single node, offering significant performance gains through optimized indexing and execution. Endee is also available as a cloud service at endee.io.
+
+Core Features
+- HNSW Indexing: Uses Hierarchical Navigable Small World graphs for fast approximate nearest neighbor search
+- High Throughput: Handles billions of vectors with millisecond latency
+- Multiple Precision Modes: Supports INT8, FP16, and FP32 vector precision
+- Cosine and Other Metrics: Supports cosine similarity and other distance metrics
+- Hybrid Search: Combines dense vector search with sparse BM25 keyword search
+- Filtering: Supports metadata-based filtering with $eq, $in, and $range operators
+- Python, TypeScript, Java, Go SDKs: Official SDKs for all major languages
+- REST API: Full HTTP API for any language
+- Docker Support: Easy deployment via Docker or Docker Compose
+- Open Source: Apache 2.0 licensed
+
+Running Endee
+The easiest way to run Endee locally is via Docker:
+
+  docker compose up -d
+
+This starts the Endee server on port 8080. You can access the web dashboard at http://localhost:8080.
+
+Python SDK Usage
+Install: pip install endee
+
+  from endee import Endee, Precision
+
+  client = Endee()  # connects to localhost:8080 by default
+
+  # Create an index
+  client.create_index(
+      name="my_index",
+      dimension=384,
+      space_type="cosine",
+      precision=Precision.INT8
+  )
+
+  # Get index reference
+  index = client.get_index("my_index")
+
+  # Upsert vectors
+  index.upsert([
+      {
+          "id": "doc1",
+          "vector": [0.1, 0.2, ...],
+          "meta": {"title": "My Document"},
+          "filter": {"category": "tech"}
+      }
+  ])
+
+  # Query
+  results = index.query(vector=[...], top_k=5)
+
+Endee vs Other Vector DBs
+Compared to Pinecone (cloud-only), Weaviate (complex setup), or Chroma (Python-only), Endee focuses on raw performance, supports massive scale on a single node, and provides a clean SDK experience across languages. Its open-source nature makes it ideal for self-hosted deployments.
+
+Use Cases
+1. Semantic Search: Find documents by meaning rather than keywords
+2. RAG (Retrieval-Augmented Generation): Provide LLMs with relevant context
+3. Recommendation Systems: Suggest similar items based on embeddings
+4. Image/Audio Similarity: Find visually or acoustically similar content
+5. Anomaly Detection: Identify outliers in embedded data
+6. Question Answering: Power document Q&A systems like DocMind
+
+Architecture
+Endee is written in C++ for maximum performance. It uses SIMD optimizations (AVX2, AVX512, NEON) for hardware-accelerated vector operations. The HNSW graph structure enables O(log n) approximate nearest neighbor search, making queries fast even at billion-vector scale.

@@ -1,0 +1,29 @@
+Introduction to Vector Databases
+
+A vector database is a type of database designed to store, manage, and search high-dimensional vectors efficiently. Unlike traditional relational databases that store structured data in rows and columns, vector databases are optimized for similarity search — finding items that are "close" to a query in a mathematical sense.
+
+What Are Vectors?
+In the context of AI and machine learning, a vector is a list of numbers (called an embedding) that represents data like text, images, or audio in a high-dimensional space. Similar content ends up with similar vectors. For example, "cat" and "kitten" would have vectors that are close together, while "cat" and "airplane" would be far apart.
+
+Why Vector Databases Matter
+Traditional databases use exact matching (e.g., WHERE name = 'Alice'). Vector databases enable semantic or approximate nearest neighbor (ANN) search, which is critical for:
+- Semantic search (find documents by meaning, not keywords)
+- Recommendation engines (suggest similar products)
+- RAG systems (retrieve context for LLM prompts)
+- Image/audio similarity search
+- Anomaly detection
+
+How Similarity Search Works
+Vector databases use algorithms like HNSW (Hierarchical Navigable Small World) or IVF (Inverted File Index) to index vectors so that queries can find the nearest neighbors in milliseconds, even across millions of vectors.
+
+The typical steps are:
+1. Embed data using a model (e.g., sentence-transformers for text)
+2. Store the resulting vector in the database with metadata
+3. At query time, embed the query the same way
+4. Search the vector DB for the top-K closest vectors
+5. Return the metadata (original text, image URL, etc.) for those vectors
+
+Popular Vector Databases
+Some well-known vector databases include Pinecone, Weaviate, Qdrant, Milvus, Chroma, and Endee. Each offers different tradeoffs in terms of performance, scalability, and features.
+
+Endee is a high-performance open-source vector database designed to handle up to 1 billion vectors on a single node. It uses HNSW indexing and supports both cosine and other similarity metrics.
